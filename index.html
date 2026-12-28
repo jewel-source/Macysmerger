@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Slip and Label Merger</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<main>
+  <h1>Slip and Label Merger</h1>
+  <p>For Uline S-23658 sheets. Files stay in this browser and are not uploaded anywhere.</p>
+  <div class="files">
+    <label>Shipping labels (PDF)<input type="file" id="labels" accept="application/pdf"></label>
+    <label>Packing slips (PDF)<input type="file" id="slips" accept="application/pdf"></label>
+  </div>
+  <details>
+    <summary>Adjust label position</summary>
+    <label>Move up (inches)<input type="number" id="up" step="0.05" value="0"></label>
+    <label>Move right (inches)<input type="number" id="right" step="0.05" value="0"></label>
+  </details>
+  <button id="run" disabled>Match and merge</button>
+  <p id="status" role="status"></p>
+  <section id="results" hidden>
+    <p id="summary"></p>
+    <button id="download">Download print file</button>
+    <button id="unmatched" class="plain">Download unmatched slips</button>
+    <p class="hint">Print on the Kyocera with Scale set to Custom: 100.</p>
+    <table><thead><tr><th>Slip</th><th>Name and address</th><th>Label</th><th>Check</th></tr></thead><tbody></tbody></table>
+  </section>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
